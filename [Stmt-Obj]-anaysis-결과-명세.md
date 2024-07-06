@@ -45,8 +45,18 @@ class BodyObj:
 
 
 ## If Parser
-**ConditionObj**
+```mermaid
+classDiagram
+      ConditionObj <|-- IfConditionObj
+      ConditionObj <|-- ElifConditionObj
+      ConditionObj <|-- ElseConditionObj
+      ConditionObj : +int id
+      ConditionObj : +ExprObj | None expr_obj
+      ConditionObj: +bool result
 ```
+
+**ConditionObj**
+```jsx
 @dataclass(frozen=True)
 class ConditionObj:
     id: int
@@ -55,30 +65,32 @@ class ConditionObj:
 ```
 
 **IfConditionObj**
-```
-class IfConditionObj(ConditionObj):
-    pass
-```
-
-**ElifConditionObj**
-```
-class ElifConditionObj(ConditionObj):
-    pass
-```
-
-**ElseConditionObj**
-```
-class ElseConditionObj(ConditionObj):
-    pass
-```
-
 **IfStmtObj**
-```
+```jsx
 @dataclass(frozen=True)
 class IfStmtObj:
     conditions: tuple[ConditionObj, ...]  # 조건문들의 정보
     body: BodyObj  # 조건문이 true인 If문에서 실행되는 body 로직 정보
     type: str = "if"
 ```
+
+```jsx
+class IfConditionObj(ConditionObj):
+    pass
+```
+
+**ElifConditionObj**
+```jsx
+class ElifConditionObj(ConditionObj):
+    pass
+```
+
+**ElseConditionObj**
+```jsx
+class ElseConditionObj(ConditionObj):
+    pass
+```
+
+
 
 
