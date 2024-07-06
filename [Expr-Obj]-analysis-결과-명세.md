@@ -5,12 +5,12 @@ classDiagram
       ExprObj <|-- PrintObj
       ExprObj <|-- BinopObj
       ExprObj <|-- CompareObj
-ExprObj <|-- CallObj
-ExprObj <|-- ConstantObj
-ExprObj <|-- NameObj
-ExprObj <|-- ListObj
-ExprObj <|-- RangeObj
-ExprObj <|-- PrintObj
+      ExprObj <|-- CallObj
+      ExprObj <|-- ConstantObj
+      ExprObj <|-- NameObj
+      ExprObj <|-- ListObj
+      ExprObj <|-- RangeObj
+      ExprObj <|-- PrintObj
       ExprObj : +str type
       ExprObj : +Any value
       ExprObj: +tupel[Any, ...] expressions
@@ -23,22 +23,22 @@ ExprObj <|-- PrintObj
       class CompareObj{
           
       }
-class CallObj{
+      class CallObj{
           
       }
-class ConstantObj{
+      class ConstantObj{
           
       }
-class NameObj{
+      class NameObj{
           
       }
-class ListObj{
+      class ListObj{
           
       }
-class RangeObj{
+      class RangeObj{
           
       }
-class PrintObj{
+      class PrintObj{
           
       }
 
@@ -48,14 +48,14 @@ class PrintObj{
 ```jsx
 @dataclass(frozen=True)
 class ExprObj:
-    type: str
     value: Any
     expressions: tuple[Any, ...]
+    type: str
 ```
-- `type` : ast 노드의 타입을 나타냄 ([python - Abstract Syntax Trees](https://docs.python.org/ko/3/library/ast.html) 모듈 참고)
+
 - `value` : 최종 결과 값을 나타냄
 - `expression` : 중간 연산 과정을 포함하는 모든 연산 과정을 나타냄
-
+- `type` : ast 노드의 타입을 나타냄 ([python - Abstract Syntax Trees](https://docs.python.org/ko/3/library/ast.html) 모듈 참고)
 
 ***
 
@@ -126,16 +126,8 @@ class ListObj(ExprObj):
 
 ## CallObj
 
-ast.Call 인 경우 사용하는 Obj. 함수 호출을 나타냄.
+ast.Call 인 경우 사용하는 Obj로 함수 호출문을 표현하는 노드이다.
 기존의 ExprObj와 달리 함수는 함수에 따라 시각화 애니메이션이 달라 필요한 데이터가 다르기 때문에 각 함수마다 Obj를 지정하기로 함.
-
-```jsx
-@dataclass(frozen=True)
-class CallObj(ExprObj):
-    value: Any
-    expressions: tuple[str, ...]
-    type: str = field(default="call", init=False)
-```
 
 ***
 
