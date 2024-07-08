@@ -69,7 +69,7 @@ classDiagram
 @dataclass(frozen=True)
 class ConditionObj:
     id: int
-    expr_obj: ExprObj | None
+    expressions: tuple(str,...) | None
     result: bool
 ```
 
