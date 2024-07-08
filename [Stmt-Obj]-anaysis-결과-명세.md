@@ -2,29 +2,28 @@ Stmt parsr가 리턴하는 객체 명세
 
 ## Assign Parser
 **AssignStmtObj**
-```jsx
-@dataclass
+```python
+@dataclass(frozen=True)
 class AssignStmtObj:
-    id: int
-    targets: list[str]
-    value: Any
-    expressions: list[str]
-    var_type: str
+    targets: tuple[str, ...]
+    expr_stmt_obj: ExprStmtObj
     type: str = "assign"
 ```
 ## Expr Parser
 **ExprStmtObj**
-```jsx
+```python
 @dataclass(frozen=True)
 class ExprStmtObj:
     id: int
-    expr_obj: ExprObj
+    value: Any
+    expressions: tuple[str]
+    expr_type: str
     type: str = "expr"
 ```
 
 ## For Parser
 **ForStmtObj**
-```jsx
+```python
 @dataclass
 class ForStmtObj:
     id: int
@@ -35,7 +34,7 @@ class ForStmtObj:
 ```
 
 **BodyObj**
-```jsx
+```python
 @dataclass
 class BodyObj:
     cur_value: Any
@@ -46,7 +45,7 @@ class BodyObj:
 
 ## If Parser
 **IfStmtObj**
-```jsx
+```python
 @dataclass(frozen=True)
 class IfStmtObj:
     conditions: tuple[ConditionObj, ...]  # 조건문들의 정보
@@ -65,7 +64,7 @@ classDiagram
 ```
 
 **ConditionObj**
-```jsx
+```python
 @dataclass(frozen=True)
 class ConditionObj:
     id: int
@@ -75,19 +74,19 @@ class ConditionObj:
 
 **IfConditionObj**
 
-```jsx
+```python
 class IfConditionObj(ConditionObj):
     pass
 ```
 
 **ElifConditionObj**
-```jsx
+```python
 class ElifConditionObj(ConditionObj):
     pass
 ```
 
 **ElseConditionObj**
-```jsx
+```python
 class ElseConditionObj(ConditionObj):
     pass
 ```
