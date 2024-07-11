@@ -44,7 +44,9 @@ class BodyObj:
 
 
 ## If Parser
-**IfStmtObj**
+### IfStmtObj
+
+if문 세트를 시각화하기 위한 필요한 정보를 모두 포함한 객체입니다. if문 세트란 if-elif-else 구조를 의미하며, elif와 else문은 없을 수도 있습니다. 또한 elif 문은 여러 개가 나올 수 있습니다.
 ```python
 @dataclass(frozen=True)
 class IfStmtObj:
@@ -53,6 +55,8 @@ class IfStmtObj:
     type: str = "if"
 ```
 
+### ConditionObj
+if문 세트 속 분기하나를 시각화 하기 위한 정보를 포함한 객체입니다. 
 ```mermaid
 classDiagram
       ConditionObj <|-- IfConditionObj
@@ -63,7 +67,7 @@ classDiagram
       ConditionObj: +bool result
 ```
 
-**ConditionObj**
+
 ```python
 @dataclass(frozen=True)
 class ConditionObj:
