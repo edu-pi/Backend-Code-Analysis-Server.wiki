@@ -161,7 +161,8 @@ class SubscriptObj(ExprObj):
 ***
 
 ### SliceObj
-ast.Subscript(value, slice, ctx)의 slice에 ast.Slice가 오는 경우 사용하는 Obj
+ast.Subscript(value, slice, ctx)의 slice에 
+ast.Slice(lower, upper, step)가 오는 경우 사용하는 Obj
 
 ```python
 @dataclass(frozen=True)
