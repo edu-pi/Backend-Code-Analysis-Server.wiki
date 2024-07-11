@@ -1,4 +1,5 @@
 # Expr Obj
+Expr Obj는 Stmt Obj에서 사용하기 위해 ast.expr 노드를 분석한 객체입니다.
 
 ```mermaid
 classDiagram
@@ -60,9 +61,8 @@ class ExprObj:
 ***
 
 ### BinopObj
-
-ast.Binop인 경우 사용하는 obj
-
+분석할 노드가 ast.Binop일 때 분석 결과를 저장하는 객체입니다.`expressions`에는 중간 연산 과정을 포함한 총 연산 과정이 `tuple` 형식으로 저장되고,
+`value`에는 연산 결과가 저장됩니다.
 ```jsx
 @dataclass(frozen=True)
 class BinopObj(ExprObj):
@@ -71,6 +71,16 @@ class BinopObj(ExprObj):
     type: str = field(default="binop", init=False)
 ```
 
+
+#### example
+```jsx
+ast.parse("b = a + 10")
+```
+
+```jsx
+expressions = ("a+10", "20+10", "30")
+value = 30
+```
 ***
 ### CompareObj
 ast.CompareObj인 경우 사용하는 Obj
