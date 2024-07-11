@@ -143,12 +143,11 @@ class RangeObj(ExprObj):
 
 ```
 
-
 ***
 
-### SubscriptObj
+## SubscriptObj
 
-ast.Subscript인 경우 사용하는 Obj
+ast.Subscript(value, slice, ctx)인 경우 사용하는 Obj
 
 ```python
 @dataclass(frozen=True)
@@ -162,8 +161,7 @@ class SubscriptObj(ExprObj):
 ***
 
 ### SliceObj
-
-ast.Slice인 경우 사용하는 Obj
+ast.Subscript(value, slice, ctx)의 slice에 ast.Slice가 오는 경우 사용하는 Obj
 
 ```python
 @dataclass(frozen=True)
