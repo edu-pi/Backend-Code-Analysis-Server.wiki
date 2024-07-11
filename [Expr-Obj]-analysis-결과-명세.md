@@ -3,7 +3,6 @@ Expr Obj는 Stmt Obj에서 사용하기 위해 ast.expr 노드를 분석한 객�
 
 ```mermaid
 classDiagram
-      ExprObj <|-- PrintObj
       ExprObj <|-- BinopObj
       ExprObj <|-- CompareObj
       ExprObj <|-- CallObj
@@ -12,41 +11,17 @@ classDiagram
       ExprObj <|-- ListObj
       ExprObj <|-- RangeObj
       ExprObj <|-- PrintObj
+      ExprObj <|-- SliceObj
+      ExprObj <|-- SubscriptObj
       ExprObj : +str type
       ExprObj : +Any value
       ExprObj: +tupel[Any, ...] expressions
-      class PrintObj{
-          
-      }
-      class BinopObj{
-          
-      }
-      class CompareObj{
-          
-      }
-      class CallObj{
-          
-      }
-      class ConstantObj{
-          
-      }
-      class NameObj{
-          
-      }
-      class ListObj{
-          
-      }
-      class RangeObj{
-          
-      }
-      class PrintObj{
-          
-      }
+
 
 ```
 ### ExprObj
 
-```jsx
+```python
 @dataclass(frozen=True)
 class ExprObj:
     value: Any
@@ -63,7 +38,7 @@ class ExprObj:
 ### BinopObj
 분석할 노드가 ast.Binop일 때 분석 결과를 저장하는 객체입니다.`expressions`에는 중간 연산 과정을 포함한 총 연산 과정이 `tuple` 형식으로 저장되고,
 `value`에는 연산 결과가 저장됩니다.
-```jsx
+```python
 @dataclass(frozen=True)
 class BinopObj(ExprObj):
     value: Any
@@ -73,11 +48,11 @@ class BinopObj(ExprObj):
 
 
 #### example
-```jsx
+```python
 ast.parse("b = a + 10")
 ```
 
-```jsx
+```python
 expressions = ("a+10", "20+10", "30")
 value = 30
 ```
@@ -85,7 +60,7 @@ value = 30
 ### CompareObj
 ast.CompareObj인 경우 사용하는 Obj
 
-```jsx
+```python
 @dataclass(frozen=True)
 class CompareObj(ExprObj):
     value: Any
@@ -98,7 +73,7 @@ class CompareObj(ExprObj):
 ### ConstantObj
 ast.Constant인 경우 사용하는 Obj
 
-```jsx
+```python
 @dataclass(frozen=True)
 class ConstantObj(ExprObj):
     value: Any
@@ -111,7 +86,7 @@ class ConstantObj(ExprObj):
 ### NameObj
 ast.Name인 경우 사용하는 Obj
 
-```jsx
+```python
 @dataclass(frozen=True)
 class NameObj(ExprObj):
     value: Any
@@ -124,7 +99,7 @@ class NameObj(ExprObj):
 ### ListObj
 ast.List인 경우 사용하는 Obj
 
-```jsx
+```python
 @dataclass(frozen=True)
 class ListObj(ExprObj):
     value: tuple
@@ -145,7 +120,7 @@ ast.Call 인 경우 사용하는 Obj로 함수 호출문을 표현하는 노드�
 
 ast.call의 func 가 “print”인 경우 사용하는 obj
 
-```jsx
+```python
 @dataclass(frozen=True)
 class PrintObj(ExprObj):
     value: str
@@ -159,7 +134,7 @@ class PrintObj(ExprObj):
 
 ast.call의 func가 “range”인 경우 사용하는 특별한 obj
 
-```jsx
+```python
 @dataclass(frozen=True)
 class RangeObj(ExprObj):
     expressions: tuple[RangeExpression, ...]
@@ -168,3 +143,33 @@ class RangeObj(ExprObj):
 
 ```
 
+
+***
+
+### SubscriptObj
+
+ast.Subscript인 경우 사용하는 Obj
+
+```python
+@dataclass(frozen=True)
+class SubscriptObj(ExprObj):
+    value: Any
+    expressions = tuple[str, ...]
+    type: str = field(default="subscript", init=False)
+
+```
+
+***
+
+### SliceObj
+
+ast.Slice인 경우 사용하는 Obj
+
+```python
+@dataclass(frozen=True)
+class SliceObj(ExprObj):
+    value: slice
+    expressions = tuple[SliceExpression, ...]
+    type: str = field(default="slice", init=False)
+
+```
