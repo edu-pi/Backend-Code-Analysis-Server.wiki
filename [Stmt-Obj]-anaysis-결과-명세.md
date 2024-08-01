@@ -96,5 +96,25 @@ class ElseConditionObj(ConditionObj):
 ```
 
 
+## While Parser
+### WhileStmtObj
 
+**WhileStep**
+```python
+@dataclass
+class WhileStep:
+    condition_expr: tuple[str, ...]
+    body_steps: list
+```
+
+**WhileStep**
+```python
+@dataclass(frozen=True)
+class WhileStmtObj:
+    id: int
+    while_steps: list[WhileStep]
+    orelse_steps: list
+    orelse_id: int | None
+    type: StmtType = field(default_factory=lambda: StmtType.WHILE, init=False)
+```
 
